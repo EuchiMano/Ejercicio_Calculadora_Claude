@@ -19,6 +19,9 @@ Thumbs.db
 !.vscode/launch.json
 !.vscode/tasks.json
 
+# Claude Code local config
+.claude/
+
 # Logs
 *.log
 npm-debug.log*

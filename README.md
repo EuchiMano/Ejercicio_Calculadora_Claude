@@ -1,8 +1,7 @@
 # Super Calculator
 
 A beginner-friendly Angular 19 calculator built for teaching purposes.
-Two methods (`pressToggleSign` and `pressPercent`) are intentionally left empty
-as student exercises.
+See [requirements.md](requirements.md) for the original exercise spec.
 
 ---
 
@@ -53,27 +52,24 @@ src/
 
 ---
 
-## Student exercises
+## ✅ Exercises resolved
 
-Open `src/app/app.component.ts` and look for the two `TODO` methods:
+All three student exercises from `requirements.md` are implemented:
 
-### Exercise 1 — `pressToggleSign()`
-Make the `+/-` button flip the sign of the displayed number.
+- **Exercise 1** — `pressToggleSign()`: the `+/-` button flips the sign of the displayed number.
+- **Exercise 2** — `pressPercent()`: the `%` button divides the displayed number by 100.
+- **Exercise 3** — `toggleTheme()`: the 🌙/☀️ button switches between dark (default) and light mode.
 
-```
- 5  →  -5
--3  →   3
-```
+All related unit tests (`app.component.spec.ts`) are also implemented — run them with:
 
-### Exercise 2 — `pressPercent()`
-Make the `%` button convert the displayed number to a percentage.
-
-```
-50  →  0.5
-200 →  2
+```bash
+npm test
 ```
 
-Both methods already have step-by-step hints in the comments above them.
+### Extra fixes made along the way
+
+- **Missing test dependencies:** `karma`, `karma-jasmine`, `karma-chrome-launcher`, `karma-jasmine-html-reporter` and `karma-coverage` were required by `karma.conf.js` but were missing from `package.json`, so `npm test` couldn't run. They were added as devDependencies.
+- **Light mode not fully applying:** `[class.light]` was only bound to the `.calculator` div, so the `:host.light` page background never activated, and the display text kept its dark-mode color even on a light background. Fixed by binding the `light` class to the component host as well and adding a text-color override for `.display__value` in light mode.
 
 ---
 
